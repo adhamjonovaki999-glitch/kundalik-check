@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kundalik Check — демонстрационный проект</title>
+<style>
+:root{--green:#176b48;--green2:#21865b;--bg:#f3f7f4;--ink:#183329;--muted:#6c7c73}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--green);color:white;padding:22px 18px;box-shadow:0 3px 12px #1235}
+.wrap{max-width:760px;margin:28px auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.5px}
+.logo{width:42px;height:42px;border-radius:12px;background:white;color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:900}
+.sub{color:#dcefe5;margin:10px 0 0;font-size:14px}
+.card{background:white;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 24px #193c2910}
+h1{font-size:24px;margin:0 0 8px}h2{font-size:19px;margin:0 0 16px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
+input,select{width:100%;padding:12px 13px;border:1px solid #d8e2dc;border-radius:10px;font-size:16px;background:white;color:var(--ink)}
+button{border:0;border-radius:11px;background:var(--green);color:white;padding:12px 17px;font-size:15px;font-weight:700;cursor:pointer}
+button:hover{background:var(--green2)}button.secondary{background:#e8f2ec;color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{text-align:center;color:var(--muted);font-size:13px;line-height:1.5;margin:16px 0 2px}
+.hidden{display:none}.entry{border:1px solid #e0e9e3;padding:12px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+.entry strong{color:var(--green)}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+hr{border:0;border-top:1px solid #e5ece7;margin:18px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="margin:0 auto">
+  <div class="brand"><div class="logo">K</div><div>KUNDALIK CHECK</div></div>
+  <p class="sub">Независимый демонстрационный проект — не официальный сайт Kundalik или eMaktab</p>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <h1>Отправить оценку</h1>
+    <p class="small">Заполни форму для демонстрации работы сайта. Не вводи настоящие персональные данные учеников.</p>
+    <form id="entryForm">
+      <label for="student">Имя и фамилия</label>
+      <input id="student" maxlength="60" placeholder="Например: Тимур Акмаль" required>
+      <label for="school">Школа</label>
+      <input id="school" maxlength="80" placeholder="Название школы" required>
+      <label for="gradeClass">Класс</label>
+      <select id="gradeClass" required>
+        <option value="">Выбери класс</option>
+      </select>
+      <label for="mark">Оценка</label>
+      <select id="mark" required>
+        <option value="">Выбери оценку</option>
+        <option>2</option><option>3</option><option>4</option><option>5</option>
+      </select>
+      <div class="actions"><button type="submit">Отправить</button></div>
+    </form>
+    <p class="note">Пожалуйста, общайся уважительно. Отправленные записи видны администратору этого демонстрационного сайта.</p>
+    <p id="status" class="small" role="status"></p>
+  </section>
+
+  <section class="card">
+    <div class="topline"><h2>Админ-панель</h2><span class="small">Доступ администратора</span></div>
+    <div id="loginBox">
+      <label for="adminPassword">Пароль администратора</label>
+      <input id="adminPassword" type="password" placeholder="Введи пароль">
+      <div class="actions"><button id="loginBtn" type="button">Войти</button></div>
+      <p id="loginStatus" class="small" role="status"></p>
+    </div>
+    <div id="adminBox" class="hidden">
+      <div class="topline"><strong>Отправленные записи</strong><button class="secondary" id="logoutBtn" type="button">Выйти</button></div>
+      <div id="entries"><p class="small">Пока записей нет.</p></div>
+      <hr>
+      <button class="secondary" id="clearBtn" type="button">Очистить записи</button>
+      <p class="small">Данные хранятся только в этом браузере на этом устройстве.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>QR-код сайта</h2>
+    <p class="small">QR-код можно создать после публикации сайта в интернете. Пока у страницы нет публичного адреса, рабочий QR-код для других устройств создать нельзя.</p>
+  </section>
+</main>
+<footer>Учебный макет • Не связан с Kundalik / eMaktab</footer>
+<script>
+const CLASS_SELECT=document.getElementById('gradeClass');
+'АБВГДЕЖЗ'.split('').forEach(letter=>{
+  const option=document.createElement('option');
+  option.value='7 '+letter; option.textContent='7 '+letter; CLASS_SELECT.appendChild(option);
+});
+const STORAGE_KEY='kundalikCheckDemoEntries';
+const ADMIN_PASSWORD='Akmal2012'; // Только для локальной демонстрации. Не использовать как пароль реального сайта.
+const form=document.getElementById('entryForm');
+const status=document.getElementById('status');
+const loginStatus=document.getElementById('loginStatus');
+function getEntries(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return []}}
+function saveEntries(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+function renderEntries(){
+ const box=document.getElementById('entries'), items=getEntries();
+ box.innerHTML='';
+ if(!items.length){box.innerHTML='<p class="small">Пока записей нет.</p>';return}
+ items.slice().reverse().forEach((item,index)=>{
+   const div=document.createElement('div');div.className='entry';
+   const title=document.createElement('strong');title.textContent=item.student;
+   const details=document.createElement('div');details.textContent=`Школа: ${item.school} • Класс: ${item.gradeClass} • Оценка: ${item.mark}`;
+   const date=document.createElement('div');date.className='small';date.textContent=item.date;
+   div.append(title,details,date);box.appendChild(div);
+ });
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const item={
+  student:document.getElementById('student').value.trim(),
+  school:document.getElementById('school').value.trim(),
+  gradeClass:CLASS_SELECT.value,
+  mark:document.getElementById('mark').value,
+  date:new Date().toLocaleString('ru-RU')
+ };
+ if(!item.student||!item.school||!item.gradeClass||!item.mark)return;
+ const items=getEntries();items.push(item);saveEntries(items);
+ form.reset();status.textContent='Демонстрационная запись сохранена в этом браузере.';
+ if(!document.getElementById('adminBox').classList.contains('hidden'))renderEntries();
+});
+document.getElementById('loginBtn').addEventListener('click',()=>{
+ if(document.getElementById('adminPassword').value===ADMIN_PASSWORD){
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('adminBox').classList.remove('hidden');
+  loginStatus.textContent='';renderEntries();
+ }else loginStatus.textContent='Неверный пароль.';
+});
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+ document.getElementById('adminBox').classList.add('hidden');
+ document.getElementById('loginBox').classList.remove('hidden');
+ document.getElementById('adminPassword').value='';
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+ if(confirm('Удалить все демонстрационные записи из этого браузера?')){
+  saveEntries([]);renderEntries();
+ }
+});
+</script>
+</body>
+</html>
