@@ -87,7 +87,8 @@ function renderRecords(){
 }
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('loginBtn').onclick=()=>{
- const el=document.getElementById('loginStatus');if(document.getElementById('password').value===ADMIN_PASSWORD){document.getElementById('loginArea').classList.add('hidden');document.getElementById('recordsArea').classList.remove('hidden');el.className='status';renderRecords()}
+ const el=document.getElementById('loginStatus');
+ if(document.getElementById('password').value===ADMIN_PASSWORD){document.getElementById('loginArea').classList.add('hidden');document.getElementById('recordsArea').classList.remove('hidden');el.className='status';renderRecords()}
  else showStatus(el,'Неверный пароль. Попробуй ещё раз.','err');
 };
 document.getElementById('logoutBtn').onclick=()=>{document.getElementById('recordsArea').classList.add('hidden');document.getElementById('loginArea').classList.remove('hidden');document.getElementById('password').value=''};
