@@ -1,140 +1,142 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kundalik Check — демонстрационный проект</title>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Школьный журнал</title>
 <style>
-:root{--green:#176b48;--green2:#21865b;--bg:#f3f7f4;--ink:#183329;--muted:#6c7c73}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
-header{background:var(--green);color:white;padding:22px 18px;box-shadow:0 3px 12px #1235}
-.wrap{max-width:760px;margin:28px auto;padding:0 16px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.5px}
-.logo{width:42px;height:42px;border-radius:12px;background:white;color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:900}
-.sub{color:#dcefe5;margin:10px 0 0;font-size:14px}
-.card{background:white;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 24px #193c2910}
-h1{font-size:24px;margin:0 0 8px}h2{font-size:19px;margin:0 0 16px}
-label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
-input,select{width:100%;padding:12px 13px;border:1px solid #d8e2dc;border-radius:10px;font-size:16px;background:white;color:var(--ink)}
-button{border:0;border-radius:11px;background:var(--green);color:white;padding:12px 17px;font-size:15px;font-weight:700;cursor:pointer}
-button:hover{background:var(--green2)}button.secondary{background:#e8f2ec;color:var(--green)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.note{text-align:center;color:var(--muted);font-size:13px;line-height:1.5;margin:16px 0 2px}
-.hidden{display:none}.entry{border:1px solid #e0e9e3;padding:12px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-.entry strong{color:var(--green)}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.small{font-size:12px;color:var(--muted)}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-hr{border:0;border-top:1px solid #e5ece7;margin:18px 0}
-</style>
-</head>
-<body>
-<header><div class="wrap" style="margin:0 auto">
-  <div class="brand"><div class="logo">K</div><div>KUNDALIK CHECK</div></div>
-  <p class="sub">Независимый демонстрационный проект — не официальный сайт Kundalik или eMaktab</p>
-</div></header>
-<main class="wrap">
-  <section class="card">
-    <h1>Отправить оценку</h1>
-    <p class="small">Заполни форму для демонстрации работы сайта. Не вводи настоящие персональные данные учеников.</p>
-    <form id="entryForm">
-      <label for="student">Имя и фамилия</label>
-      <input id="student" maxlength="60" placeholder="Например: Тимур Акмаль" required>
-      <label for="school">Школа</label>
-      <input id="school" maxlength="80" placeholder="Название школы" required>
-      <label for="gradeClass">Класс</label>
-      <select id="gradeClass" required>
-        <option value="">Выбери класс</option>
-      </select>
-      <label for="mark">Оценка</label>
-      <select id="mark" required>
-        <option value="">Выбери оценку</option>
-        <option>2</option><option>3</option><option>4</option><option>5</option>
-      </select>
-      <div class="actions"><button type="submit">Отправить</button></div>
-    </form>
-    <p class="note">Пожалуйста, общайся уважительно. Отправленные записи видны администратору этого демонстрационного сайта.</p>
-    <p id="status" class="small" role="status"></p>
-  </section>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Arial,sans-serif;color:#12305c;background:#eef4fd}
+header{background:#1565d8;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}
+.hb{background:none;border:1px solid #fff;color:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}
+.warn{background:#fff3c4;color:#5a4300;border-bottom:1px solid #f0d676;padding:10px 16px;font-weight:bold;text-align:center;font-size:14px}
+main{max-width:520px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #cfe0fa;border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 8px}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;color:#12305c;border:1px solid #b9d0f5;border-radius:10px;padding:11px}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+.chips{display:flex;gap:10px}
+.chips button{flex:1;padding:12px 0;font-size:21px;font-weight:bold;border:2px solid #b9d0f5;background:#fff;color:#12305c;border-radius:12px;cursor:pointer}
+.chips button.on{background:#1565d8;border-color:#1565d8;color:#fff}
+.go{width:100%;margin-top:16px;padding:13px;font:inherit;font-weight:bold;color:#fff;background:#1565d8;border:0;border-radius:12px;cursor:pointer}
+.err{color:#c0392b;min-height:20px;margin:8px 0 0;font-size:14px}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #e1ecfb}
+.b{flex:none;width:42px;height:42px;border-radius:10px;background:#1565d8;color:#fff;display:grid;place-items:center;font-weight:bold;font-size:20px}
+.w{flex:1;min-width:0;overflow-wrap:anywhere}.w small{display:block;color:#5d77a0}
+.d{flex:none;background:#fff;border:1px solid #b9d0f5;border-radius:8px;padding:6px 10px;cursor:pointer}
+.mute{color:#5d77a0;margin:0}
+.qrbox{background:#fff;display:inline-block;padding:14px;border-radius:12px;border:1px solid #cfe0fa}
+#qr{width:220px;height:220px;display:block}
+[hidden]{display:none!important}
+</style></head><body>
+<header>
+<svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#fff"/>
+<path d="M7 11h9.5c1 0 1.5.6 1.5 1.5V27c0-1-.6-1.5-1.5-1.5H7zM29 11h-9.5c-1 0-1.5.6-1.5 1.5V27c0-1 .6-1.5 1.5-1.5H29z" fill="#1565d8"/></svg>
+<h1>Школьный журнал</h1>
+<button class="hb" id="bqr">QR</button>
+<button class="hb" id="badm">Админ</button>
+</header>
+<div class="warn">Внимание: все записи видит администратор. Пишите вежливо и честно.</div>
+<main>
 
-  <section class="card">
-    <div class="topline"><h2>Админ-панель</h2><span class="small">Доступ администратора</span></div>
-    <div id="loginBox">
-      <label for="adminPassword">Пароль администратора</label>
-      <input id="adminPassword" type="password" placeholder="Введи пароль">
-      <div class="actions"><button id="loginBtn" type="button">Войти</button></div>
-      <p id="loginStatus" class="small" role="status"></p>
-    </div>
-    <div id="adminBox" class="hidden">
-      <div class="topline"><strong>Отправленные записи</strong><button class="secondary" id="logoutBtn" type="button">Выйти</button></div>
-      <div id="entries"><p class="small">Пока записей нет.</p></div>
-      <hr>
-      <button class="secondary" id="clearBtn" type="button">Очистить записи</button>
-      <p class="small">Данные хранятся только в этом браузере на этом устройстве.</p>
-    </div>
-  </section>
+<section class="card" id="qrcard" hidden>
+<h2>QR-код сайта</h2>
+<p class="mute">Наведите камеру телефона, чтобы открыть сайт.</p>
+<p style="text-align:center"><span class="qrbox"><span id="qr"></span></span></p>
+<label>Ссылка на сайт</label>
+<input id="url" value="https://claude.ai/artifact/PtnUd9HmFc3Wpy67w9aBRt">
+</section>
 
-  <section class="card">
-    <h2>QR-код сайта</h2>
-    <p class="small">QR-код можно создать после публикации сайта в интернете. Пока у страницы нет публичного адреса, рабочий QR-код для других устройств создать нельзя.</p>
-  </section>
+<section class="card" id="pin" hidden>
+<h2>Вход для админа</h2>
+<label>Пароль</label>
+<input id="pinin" type="password" inputmode="numeric">
+<p class="err" id="pinerr"></p>
+<button class="go" id="pingo" style="margin-top:6px">Войти</button>
+</section>
+
+<section class="card">
+<label>Школа</label>
+<input id="school" list="schools" placeholder="Например, школа №12" autocomplete="off">
+<datalist id="schools"></datalist>
+<div class="row">
+<div><label>Класс</label><input id="cls" placeholder="Например, 7А" autocomplete="off"></div>
+<div><label>Имя</label><input id="first" autocomplete="off"></div>
+</div>
+<label>Фамилия</label><input id="last" autocomplete="off">
+<label>Оценка</label><div class="chips" id="g"></div>
+<label>Комментарий (по желанию)</label><textarea id="note" rows="2"></textarea>
+<p class="err" id="err"></p>
+<button class="go" id="go">Выставить оценку</button>
+</section>
+
+<section class="card">
+<h2 id="title">Выставленные оценки</h2>
+<div id="items"></div>
+</section>
 </main>
-<footer>Учебный макет • Не связан с Kundalik / eMaktab</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const CLASS_SELECT=document.getElementById('gradeClass');
-'АБВГДЕЖЗ'.split('').forEach(letter=>{
-  const option=document.createElement('option');
-  option.value='7 '+letter; option.textContent='7 '+letter; CLASS_SELECT.appendChild(option);
-});
-const STORAGE_KEY='kundalikCheckDemoEntries';
-const ADMIN_PASSWORD='Akmal2012'; // Только для локальной демонстрации. Не использовать как пароль реального сайта.
-const form=document.getElementById('entryForm');
-const status=document.getElementById('status');
-const loginStatus=document.getElementById('loginStatus');
-function getEntries(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return []}}
-function saveEntries(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
-function renderEntries(){
- const box=document.getElementById('entries'), items=getEntries();
- box.innerHTML='';
- if(!items.length){box.innerHTML='<p class="small">Пока записей нет.</p>';return}
- items.slice().reverse().forEach((item,index)=>{
-   const div=document.createElement('div');div.className='entry';
-   const title=document.createElement('strong');title.textContent=item.student;
-   const details=document.createElement('div');details.textContent=`Школа: ${item.school} • Класс: ${item.gradeClass} • Оценка: ${item.mark}`;
-   const date=document.createElement('div');date.className='small';date.textContent=item.date;
-   div.append(title,details,date);box.appendChild(div);
- });
-}
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const item={
-  student:document.getElementById('student').value.trim(),
-  school:document.getElementById('school').value.trim(),
-  gradeClass:CLASS_SELECT.value,
-  mark:document.getElementById('mark').value,
-  date:new Date().toLocaleString('ru-RU')
- };
- if(!item.student||!item.school||!item.gradeClass||!item.mark)return;
- const items=getEntries();items.push(item);saveEntries(items);
- form.reset();status.textContent='Демонстрационная запись сохранена в этом браузере.';
- if(!document.getElementById('adminBox').classList.contains('hidden'))renderEntries();
-});
-document.getElementById('loginBtn').addEventListener('click',()=>{
- if(document.getElementById('adminPassword').value===ADMIN_PASSWORD){
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('adminBox').classList.remove('hidden');
-  loginStatus.textContent='';renderEntries();
- }else loginStatus.textContent='Неверный пароль.';
-});
-document.getElementById('logoutBtn').addEventListener('click',()=>{
- document.getElementById('adminBox').classList.add('hidden');
- document.getElementById('loginBox').classList.remove('hidden');
- document.getElementById('adminPassword').value='';
-});
-document.getElementById('clearBtn').addEventListener('click',()=>{
- if(confirm('Удалить все демонстрационные записи из этого браузера?')){
-  saveEntries([]);renderEntries();
- }
-});
-</script>
-</body>
-</html>
+var PIN="1234",KEY="zhurnal:v2",data=[],grade="",admin=false;
+var $=function(i){return document.getElementById(i)};
+try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){data=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+
+[5,4,3,2].forEach(function(v){
+var b=document.createElement("button");b.textContent=v;
+b.onclick=function(){
+var a=$("g").children;for(var i=0;i<a.length;i++)a[i].className="";
+b.className="on";grade=String(v)};
+$("g").appendChild(b)});
+
+function render(){
+var box=$("items");box.textContent="";
+$("title").textContent=admin?"Админ: кто писал ("+data.length+")":"Выставленные оценки";
+if(!data.length){var p=document.createElement("p");p.className="mute";p.textContent="Пока пусто. Выставьте первую оценку выше.";box.appendChild(p)}
+data.slice().reverse().forEach(function(d){
+var r=document.createElement("div");r.className="item";
+var b=document.createElement("div");b.className="b";b.textContent=d.g;
+var w=document.createElement("div");w.className="w";
+var n=document.createElement("b");n.textContent=d.f+" "+d.l;
+var s=document.createElement("small");s.textContent=d.s+", "+d.c+" класс";
+w.appendChild(n);w.appendChild(s);
+if(d.n){var m=document.createElement("small");m.textContent="«"+d.n+"»";w.appendChild(m)}
+if(admin){var t=document.createElement("small");t.textContent="Записано: "+d.t;w.appendChild(t)}
+r.appendChild(b);r.appendChild(w);
+if(admin){var x=document.createElement("button");x.className="d";x.textContent="Удалить";
+x.onclick=function(){data=data.filter(function(e){return e!==d});save();render()};r.appendChild(x)}
+box.appendChild(r)});
+var seen={},dl=$("schools");dl.textContent="";
+data.forEach(function(d){if(!seen[d.s]){seen[d.s]=1;var o=document.createElement("option");o.value=d.s;dl.appendChild(o)}})}
+
+$("go").onclick=function(){
+var s=$("school").value.trim(),c=$("cls").value.trim(),f=$("first").value.trim(),l=$("last").value.trim();
+if(!s){$("err").textContent="Введите школу.";return}
+if(!c){$("err").textContent="Введите класс.";return}
+if(!f||!l){$("err").textContent="Введите имя и фамилию.";return}
+if(!grade){$("err").textContent="Выберите оценку.";return}
+$("err").textContent="";
+data.push({s:s,c:c,f:f,l:l,g:grade,n:$("note").value.trim(),t:new Date().toLocaleString("ru-RU")});
+save();render();
+$("first").value="";$("last").value="";$("note").value="";
+var a=$("g").children;for(var i=0;i<a.length;i++)a[i].className="";grade=""};
+
+function setAdmin(on){
+admin=on;$("badm").textContent=on?"Выйти":"Админ";
+$("pin").hidden=true;$("pinin").value="";$("pinerr").textContent="";render()}
+$("badm").onclick=function(){
+if(admin){setAdmin(false);return}
+$("pin").hidden=!$("pin").hidden;if(!$("pin").hidden)$("pinin").focus()};
+function tryPin(){if($("pinin").value===PIN)setAdmin(true);else $("pinerr").textContent="Неверный пароль."}
+$("pingo").onclick=tryPin;
+$("pinin").onkeydown=function(e){if(e.key==="Enter")tryPin()};
+
+function drawQR(){
+var box=$("qr"),v=$("url").value.trim();box.textContent="";
+if(!v||typeof QRCode==="undefined")return;
+new QRCode(box,{text:v,width:220,height:220,colorDark:"#0b2a5b",colorLight:"#ffffff"})}
+$("bqr").onclick=function(){$("qrcard").hidden=!$("qrcard").hidden;if(!$("qrcard").hidden)drawQR()};
+$("url").oninput=drawQR;
+render();
+</script></body></html>
